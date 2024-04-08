@@ -1,13 +1,67 @@
+import createCache from "@emotion/cache";
+import { CacheProvider } from "@emotion/react";
+import { CssBaseline } from "@mui/material";
+import {
+  StyledEngineProvider,
+  ThemeProvider,
+  createTheme,
+} from "@mui/material/styles";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import React from "react";
 import ReactDOM from "react-dom/client";
+import { Toaster } from "react-hot-toast";
 import App from "./App";
 import "./index.css";
+import MUIRTLProvider from "./providers/MUIRTLProvider";
+const rootElement = document.getElementById("root");
+const root = ReactDOM.createRoot(rootElement as HTMLElement);
+const cache = createCache({
+  key: "css",
+  prepend: true,
+});
 
-const root = ReactDOM.createRoot(
-  document.getElementById("root") as HTMLElement
-);
+const queryClient = new QueryClient();
+
+const theme = createTheme({
+  components: {
+    MuiPopover: {
+      defaultProps: {
+        container: rootElement,
+      },
+    },
+    MuiPopper: {
+      defaultProps: {
+        container: rootElement,
+      },
+    },
+    MuiDialog: {
+      defaultProps: {
+        container: rootElement,
+      },
+    },
+    MuiModal: {
+      defaultProps: {
+        container: rootElement,
+      },
+    },
+  },
+});
+
 root.render(
   <React.StrictMode>
-    <App />
+    <CacheProvider value={cache}>
+      <StyledEngineProvider injectFirst>
+        <MUIRTLProvider>
+          <ThemeProvider theme={theme}>
+            <CssBaseline />
+            <QueryClientProvider client={queryClient}>
+              <App />
+              <Toaster />
+            </QueryClientProvider>
+          </ThemeProvider>
+        </MUIRTLProvider>
+      </StyledEngineProvider>
+      {/* </ThemeProvider> */}
+    </CacheProvider>
   </React.StrictMode>
 );

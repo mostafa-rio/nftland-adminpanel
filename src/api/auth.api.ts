@@ -1,13 +1,27 @@
-import axios from 'axios';
+import axios from "axios";
 
 export async function callLoginApi(username: string, password: string) {
   try {
-    console.log(process.env.REACT_APP_API_URL);
-
-    const result = await axios.post(process.env.REACT_APP_API_URL + '/admin/login', {
-      username,
-      password,
+    const result: {
+      data: {
+        access_token: string;
+        admin: {
+          id: 1;
+          mobile: string;
+          isActive: boolean;
+          createDate: string;
+          updateDate: string;
+          deleteDate: null;
+        };
+      };
+    } = await axios.post("https://nftland.liara.run" + "/admin/auth/login", {
+      username: "09108349466",
+      password: "123456..",
     });
+    localStorage.setItem("user", JSON.stringify(result.data.admin));
+    localStorage.setItem("token", result.data.access_token);
     return result.data;
-  } catch (error) {}
+  } catch (error) {
+    console.log(error);
+  }
 }
