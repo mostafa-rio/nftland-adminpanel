@@ -6,7 +6,7 @@ import moment from "moment-jalaali";
 import { useState } from "react";
 import AdminLayout from "../../components/layouts/AdminLayout";
 import { TAdminNFTsNFTItem, TNFTStatus } from "../../types/Entities";
-import NFTModal from "./NFTModal";
+import NFTModal from "./components/NFTModal";
 
 const columns: readonly GridColDef<TAdminNFTsNFTItem>[] = [
   { field: "id", headerName: "ID", width: 70 },

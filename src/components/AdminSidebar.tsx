@@ -1,10 +1,7 @@
 import {
-  GroupOutlined,
   Logout,
   Money,
-  NotificationsOutlined,
   PersonOutline,
-  PhotoAlbum,
   PhotoAlbumOutlined,
 } from "@mui/icons-material";
 import { Card, List, ListItemButton, ListItemText } from "@mui/material";
@@ -17,8 +14,8 @@ function AdminSidebar({}: Props) {
   const pathName = location.pathname;
   const isActive = (
     route:
-      | "account"
-      | "referral"
+      | "nfts"
+      | "admins"
       | "mynfts"
       | "notifications"
       | "transactions"
@@ -30,44 +27,23 @@ function AdminSidebar({}: Props) {
     <Card>
       <List className="p-0">
         <ListItem
-          title="حساب کاربری"
+          title="nftها"
           icon={<PersonOutline />}
-          isActive={isActive("account")}
-          link="/dapp/account"
+          isActive={isActive("nfts")}
+          link="/nfts"
+        />
+        <ListItem
+          title="ادمین ها"
+          icon={<Money />}
+          isActive={isActive("admins")}
+          link="/admins"
         />
         <ListItem
           title="تراکنشها"
-          icon={<Money />}
-          isActive={isActive("transactions")}
-          link="/dapp/transactions"
-        />
-        <ListItem
-          title="ان اف تی های من"
           icon={<PhotoAlbumOutlined />}
-          isActive={isActive("mynfts")}
-          link="/dapp/mynfts"
+          isActive={isActive("transactions")}
+          link="/transactions"
         />
-
-        <ListItem
-          title="کالکشنهای من"
-          icon={<PhotoAlbum />}
-          isActive={isActive("my-collections")}
-          link="/dapp/my-collections"
-        />
-
-        <ListItem
-          title="دعوت از دوستان"
-          icon={<GroupOutlined />}
-          isActive={isActive("referral")}
-          link="/dapp/referral"
-        />
-        <ListItem
-          title="اعلان ها"
-          icon={<NotificationsOutlined />}
-          isActive={isActive("notifications")}
-          link="/dapp/notifications"
-        />
-
         <ListItemButton
           // onClick={handleLogout}
           color="error"
@@ -76,9 +52,6 @@ function AdminSidebar({}: Props) {
           }
         >
           <Logout className="my-auto" />
-          {/* <ListItemText className={"my-auto mr-2 text-red text-red-600"}>
-            خروج
-          </ListItemText> */}
         </ListItemButton>
       </List>
     </Card>

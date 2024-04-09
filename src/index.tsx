@@ -10,9 +10,11 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import React from "react";
 import ReactDOM from "react-dom/client";
 import { Toaster } from "react-hot-toast";
+import { Provider as ReduxToolkitProvider } from "react-redux";
 import App from "./App";
 import "./index.css";
 import MUIRTLProvider from "./providers/MUIRTLProvider";
+import { store } from "./store";
 const rootElement = document.getElementById("root");
 const root = ReactDOM.createRoot(rootElement as HTMLElement);
 const cache = createCache({
@@ -55,7 +57,9 @@ root.render(
           <ThemeProvider theme={theme}>
             <CssBaseline />
             <QueryClientProvider client={queryClient}>
-              <App />
+              <ReduxToolkitProvider store={store}>
+                <App />
+              </ReduxToolkitProvider>
               <Toaster />
             </QueryClientProvider>
           </ThemeProvider>

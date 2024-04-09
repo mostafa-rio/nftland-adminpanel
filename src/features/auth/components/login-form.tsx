@@ -1,18 +1,30 @@
 import { Button, TextField } from "@mui/material";
 import { ChangeEvent, useState } from "react";
-import { callLoginApi } from "../../api/auth.api";
+import toast from "react-hot-toast";
+import { useDispatch } from "react-redux";
+import { callLoginApi } from "../../../api/auth.api";
+import { setAuthUserAction } from "../authSlice";
 
 export function LoginForm() {
   const [data, setData] = useState({ username: "", password: "" });
+  const dispatch = useDispatch();
 
   const handleChangeInput = (e: ChangeEvent<HTMLInputElement>) => {
     setData({ ...data, [e.currentTarget.name]: e.currentTarget.value });
   };
 
   const handleLogin = async () => {
-    const result = await callLoginApi(data.username, data.password);
-    // localStorage.setItem("token", result.access_token);
-    console.log(result);
+    try {
+      const result = await callLoginApi(data.username, data.password);
+      console.log(result);
+      if (result) {
+        dispatch(
+          setAuthUserAction({ token: result.access_token, user: result.admin })
+        );
+      }
+    } catch {
+      toast.error("نام کاربری یا رمز عبور اشتباه است");
+    }
   };
   return (
     <div className="bg-gray-100 flex h-screen items-center justify-center p-4">

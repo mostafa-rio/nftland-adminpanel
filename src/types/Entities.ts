@@ -278,3 +278,13 @@ export type TPayNFTResponse = {
   ipgUrl?: string;
   nft: TNFTOmitted;
 };
+
+export type TAdminUser = {
+  id: 1;
+  mobile: string;
+  isActive: boolean;
+  createDate: string;
+  updateDate: string;
+  deleteDate: null;
+};
+export type TAuthUser = TAdminUser;
