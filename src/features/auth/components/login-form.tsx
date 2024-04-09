@@ -21,6 +21,8 @@ export function LoginForm() {
         dispatch(
           setAuthUserAction({ token: result.access_token, user: result.admin })
         );
+        toast.success("با موفقیت وارد سیستم شدید");
+        location.reload();
       }
     } catch {
       toast.error("نام کاربری یا رمز عبور اشتباه است");

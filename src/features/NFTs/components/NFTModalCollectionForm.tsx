@@ -1,4 +1,4 @@
-import useGetColectionById from "@/queries/useGetColectionById";
+import { useGetCollectionByIdQuery } from "@/RTKQueryService";
 import { Button, Skeleton, TextField } from "@mui/material";
 
 type Props = {
@@ -6,7 +6,7 @@ type Props = {
 };
 
 function NFTModalCollectionForm({ id }: Props) {
-  const { data: collection, isLoading } = useGetColectionById(id);
+  const { data: collection, isLoading } = useGetCollectionByIdQuery(id);
   if (isLoading)
     return (
       <>

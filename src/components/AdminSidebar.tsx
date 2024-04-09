@@ -1,3 +1,5 @@
+import { logoutAction } from "@/features/auth/authSlice";
+import { useAppDispatch } from "@/hooks";
 import {
   Logout,
   Money,
@@ -6,12 +8,18 @@ import {
 } from "@mui/icons-material";
 import { Card, List, ListItemButton, ListItemText } from "@mui/material";
 import { ReactNode } from "react";
-import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 type Props = {};
 
 function AdminSidebar({}: Props) {
   const pathName = location.pathname;
+  const dispatch = useAppDispatch();
+  const handleLogout = () => {
+    localStorage.removeItem("user");
+    localStorage.removeItem("token");
+    dispatch(logoutAction());
+  };
   const isActive = (
     route:
       | "nfts"
@@ -45,7 +53,7 @@ function AdminSidebar({}: Props) {
           link="/transactions"
         />
         <ListItemButton
-          // onClick={handleLogout}
+          onClick={handleLogout}
           color="error"
           className={
             "flex py-3 hover:bg-red-600 hover:bg-opacity-10 text-red-600 "
@@ -69,10 +77,10 @@ const ListItem = ({
   link: string;
   icon: ReactNode;
 }) => {
+  const navigate = useNavigate();
   return (
     <ListItemButton
-      LinkComponent={Link}
-      href={link}
+      onClick={() => navigate(link)}
       style={{ direction: "rtl" }}
       color={isActive ? "primary" : "default"}
       className={

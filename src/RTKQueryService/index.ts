@@ -1,4 +1,9 @@
-import { TAdminUser } from "@/types/Entities";
+import { TCreateAdminPayload } from "@/types/Api.type";
+import {
+  TAdminNFTsNFTItem,
+  TAdminUser,
+  TCollectionItem,
+} from "@/types/Entities";
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 
 export const RTKQueryService = createApi({
@@ -10,10 +15,32 @@ export const RTKQueryService = createApi({
     },
   }),
   endpoints: (builder) => ({
-    getAdmins: builder.query<TAdminUser[], null>({
+    getAdmins: builder.query<TAdminUser[], void>({
       query: () => `/admin/list`,
+      providesTags: ["admin-list"] as any,
     }),
+    createAdmin: builder.mutation<TAdminUser, TCreateAdminPayload>({
+      query: (payload) => ({
+        url: "/admin/create",
+        body: payload,
+        method: "POST",
+      }),
+      invalidatesTags: ["admin-list"] as any,
+    }),
+    getCollectionById: builder.query<TCollectionItem, number>({
+      query: (id) => `/admin/collection/${id}`,
+    }),
+    getNFTs: builder.query<{ items: TAdminNFTsNFTItem[]; count: number }, void>(
+      {
+        query: () => `/admin/nft`,
+      }
+    ),
   }),
 });
 
-export const { useGetAdminsQuery } = RTKQueryService;
+export const {
+  useGetAdminsQuery,
+  useGetNFTsQuery,
+  useGetCollectionByIdQuery,
+  useCreateAdminMutation,
+} = RTKQueryService;

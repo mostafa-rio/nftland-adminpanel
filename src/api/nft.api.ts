@@ -1,4 +1,4 @@
-import { TFetchNFTsResponse } from "@/types/ApiResponse.type";
+import { TFetchNFTsResponse } from "@/types/Api.type";
 import { axiosInstance } from "./config.api";
 
 export async function fetchNFTs() {

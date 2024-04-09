@@ -1,6 +1,6 @@
+import { useGetNFTsQuery } from "@/RTKQueryService";
 import { globalTableJalaliFormat } from "@/lib/constants";
 import { translateNFTStatus } from "@/lib/helpers";
-import useGetNFTs from "@/queries/useGetNFTs";
 import { DataGrid, GridColDef } from "@mui/x-data-grid";
 import moment from "moment-jalaali";
 import { useState } from "react";
@@ -51,17 +51,16 @@ const columns: readonly GridColDef<TAdminNFTsNFTItem>[] = [
 ];
 
 export default function NFTsPage() {
-  const { data } = useGetNFTs();
   const [selectedRow, setSelectedRow] = useState<TAdminNFTsNFTItem | null>(
     null
   );
+  const { data } = useGetNFTsQuery();
   const [open, setOpen] = useState(false);
+  const handleClose = () => setOpen(false);
   const handleOpen = (row: TAdminNFTsNFTItem) => {
     setOpen(true);
     setSelectedRow(row);
   };
-  const handleClose = () => setOpen(false);
-
   return (
     <AdminLayout>
       <NFTModal onClose={handleClose} open={open} nft={selectedRow} />
