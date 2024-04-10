@@ -1,72 +1,105 @@
 import { useGetNFTsQuery } from "@/RTKQueryService";
 import { globalTableJalaliFormat } from "@/lib/constants";
 import { translateNFTStatus } from "@/lib/helpers";
+import { Button } from "@mui/material";
 import { DataGrid, GridColDef } from "@mui/x-data-grid";
 import moment from "moment-jalaali";
 import { useState } from "react";
 import AdminLayout from "../../components/layouts/AdminLayout";
 import { TAdminNFTsNFTItem, TNFTStatus } from "../../types/Entities";
+import MintInfoModal from "./components/MintInfoModal";
 import NFTModal from "./components/NFTModal";
 
-const columns: readonly GridColDef<TAdminNFTsNFTItem>[] = [
-  { field: "id", headerName: "ID", width: 70 },
-  { field: "name", headerName: "نام", width: 130 },
-  {
-    field: "markets",
-    headerName: "مارکتها",
-    width: 130,
-    sortable: true,
-    valueGetter: (value, row) => `opensea`,
-  },
-  {
-    field: "status",
-    headerName: "وضعیت",
-    width: 130,
-    sortable: true,
-    valueGetter: (value: string) => translateNFTStatus(value as TNFTStatus),
-  },
-  {
-    field: "description",
-    headerName: "توضیحات",
-    width: 130,
-    sortable: true,
-    valueGetter: (value: string, row) =>
-      value.substring(value.length - 10) + "...",
-  },
-  {
-    field: "createdDate",
-    headerName: "تاریخ ساخت",
-    width: 130,
-    sortable: true,
-    cellClassName: "direction-ltr ",
-    valueGetter: (value: never, row: TAdminNFTsNFTItem) =>
-      moment(row.createDate).format(globalTableJalaliFormat),
-  },
-  {
-    field: "collectionId",
-    headerName: "کالکشن",
-    width: 130,
-    sortable: true,
-  },
-];
-
 export default function NFTsPage() {
+  const columns: readonly GridColDef<TAdminNFTsNFTItem>[] = [
+    { field: "id", headerName: "ID", width: 40 },
+    { field: "name", headerName: "نام", width: 130 },
+    {
+      field: "markets",
+      headerName: "مارکتها",
+      width: 130,
+      sortable: true,
+      valueGetter: (value, row) => `opensea`,
+    },
+    {
+      field: "status",
+      headerName: "وضعیت",
+      width: 130,
+      sortable: true,
+      valueGetter: (value: string) => translateNFTStatus(value as TNFTStatus),
+    },
+    {
+      field: "description",
+      headerName: "توضیحات",
+      width: 130,
+      sortable: true,
+      valueGetter: (value: string, row) =>
+        value.substring(value.length - 10) + "...",
+    },
+    {
+      field: "createdDate",
+      headerName: "تاریخ ساخت",
+      width: 130,
+      sortable: true,
+      cellClassName: "direction-ltr ",
+      valueGetter: (value: never, row: TAdminNFTsNFTItem) =>
+        moment(row.createDate).format(globalTableJalaliFormat),
+    },
+    {
+      field: "collectionId",
+      headerName: "کالکشن",
+      width: 130,
+      sortable: true,
+    },
+    {
+      field: "actions",
+      headerName: "",
+      width: 150,
+      renderCell: ({ row }) => {
+        return (
+          <Button
+            variant="contained"
+            disableElevation
+            onClick={(e) => {
+              e.stopPropagation();
+              openMintInfoModal(row);
+            }}
+          >
+            ذخیره اطلاعات مینت
+          </Button>
+        );
+      },
+    },
+  ];
   const [selectedRow, setSelectedRow] = useState<TAdminNFTsNFTItem | null>(
     null
   );
   const { data } = useGetNFTsQuery();
+  const [mintInfoModalNft, setMintInfoModalNft] =
+    useState<TAdminNFTsNFTItem | null>(null);
   const [open, setOpen] = useState(false);
   const handleClose = () => setOpen(false);
+  const isMintInfoModalOpen = Boolean(mintInfoModalNft);
   const handleOpen = (row: TAdminNFTsNFTItem) => {
     setOpen(true);
     setSelectedRow(row);
   };
+  const openMintInfoModal = (row: TAdminNFTsNFTItem) => {
+    setMintInfoModalNft(row);
+  };
   return (
     <AdminLayout>
       <NFTModal onClose={handleClose} open={open} nft={selectedRow} />
+      <MintInfoModal
+        open={isMintInfoModalOpen}
+        onClose={() => {
+          setMintInfoModalNft(null);
+        }}
+      />
       <div className="lg:h-[80vh]">
         {data && (
           <DataGrid
+            getRowClassName={() => "cursor-pointer"}
             style={{ direction: "rtl" }}
             onRowClick={({ row }) => handleOpen(row)}
             rows={data.items}

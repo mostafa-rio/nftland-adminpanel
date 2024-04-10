@@ -6,6 +6,8 @@ import {
   ThemeProvider,
   createTheme,
 } from "@mui/material/styles";
+import { AdapterMoment } from "@mui/x-date-pickers/AdapterMoment";
+import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import React from "react";
 import ReactDOM from "react-dom/client";
@@ -14,6 +16,7 @@ import { Provider as ReduxToolkitProvider } from "react-redux";
 import App from "./App";
 import "./index.css";
 import MUIRTLProvider from "./providers/MUIRTLProvider";
+
 import { store } from "./store";
 const rootElement = document.getElementById("root");
 const root = ReactDOM.createRoot(rootElement as HTMLElement);
@@ -25,6 +28,9 @@ const cache = createCache({
 const queryClient = new QueryClient();
 
 const theme = createTheme({
+  typography: {
+    fontFamily: "Baloo Bhaijaan 2",
+  },
   components: {
     MuiPopover: {
       defaultProps: {
@@ -58,7 +64,9 @@ root.render(
             <CssBaseline />
             <QueryClientProvider client={queryClient}>
               <ReduxToolkitProvider store={store}>
-                <App />
+                <LocalizationProvider dateAdapter={AdapterMoment}>
+                  <App />
+                </LocalizationProvider>
               </ReduxToolkitProvider>
               <Toaster />
             </QueryClientProvider>
