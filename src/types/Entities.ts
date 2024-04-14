@@ -120,6 +120,11 @@ export enum TCollectionType {
   ERC1155 = "ERC-1155",
 }
 
+export type TNFTListingItem = {
+  marketplace: TMarketplace;
+  url: string;
+};
+
 export enum TBlockchain {
   Polygon = "Polygon",
   Ethereum = "ETH",
@@ -131,67 +136,6 @@ export enum TMarketplace {
   NftOcean = "NftOcean",
 }
 
-export type TCollectionItem = {
-  id: number;
-  name: string;
-  symbol: string;
-  type: string;
-  blockchain: string;
-  shorturl: string;
-  description: string;
-  imageId: number;
-  image: TImage;
-  coverId: number;
-  cover: TImage;
-  userId: number;
-  user: TUser;
-  nfts: TNft[];
-  createDate: string;
-  updateDate: string;
-};
-
-export type TNft = {
-  id: number;
-  status: TNFTStatus;
-  type: string;
-  name: string;
-  description: string;
-  price: number;
-  marketplace: string;
-  collectionId: number;
-  collection: string;
-  fileId: number;
-  file: TImage;
-  mintedNftId: number;
-  mintedNft: MintedNft;
-  userId: number;
-  user: TUser;
-  createDate: string;
-  updateDate: string;
-};
-
-export type TAdminNFTsNFTItem = {
-  id: number;
-  status: string;
-  type: string;
-  name: string;
-  description: string;
-  price: number;
-  marketplace: string;
-  collectionId: number;
-  fileId: string;
-  userId: number;
-  tokenId?: any;
-  tokenAddress?: any;
-  owner?: any;
-  supply?: any;
-  stock?: any;
-  mintDate?: any;
-  metadata?: any;
-  createDate: string;
-  updateDate: string;
-};
-
 export enum TNFTStatus {
   Submitted = "Submitted",
   Payed = "Payed",
@@ -199,13 +143,6 @@ export enum TNFTStatus {
   OnSale = "OnSale",
   Sold = "Sold",
 }
-
-export type TMyNFTsResponse = TNft[];
-
-export type TNFTOmitted = Omit<
-  TNft,
-  "collection" | "file" | "mintedNFT" | "user"
->;
 
 export type MintedNft = {
   id: number;
@@ -253,11 +190,6 @@ export type TReferralCode = {
   updateDate: string;
 };
 
-export type TMintNFTResponse = {
-  nft: TNFTOmitted;
-  paymentMethods: PaymentMethods;
-};
-
 export type PaymentMethods = {
   Free: Free;
   Wallet: Wallet;
@@ -274,11 +206,6 @@ interface Free {
   price: number;
 }
 
-export type TPayNFTResponse = {
-  ipgUrl?: string;
-  nft: TNFTOmitted;
-};
-
 export type TAdminUser = {
   id: 1;
   mobile: string;
@@ -288,3 +215,40 @@ export type TAdminUser = {
   deleteDate: null;
 };
 export type TAuthUser = TAdminUser;
+
+export enum TCollectionStatus {
+  Submitted = "Submitted",
+  Minted = "Minted",
+  Rejected = "Rejected",
+}
+
+export type TAdminNFTsNFTItem = {
+  id: number;
+  status: string;
+  type: string;
+  name: string;
+  description: string;
+  price: string;
+  collectionId: number;
+  fileId: string;
+  userId: number;
+  tokenId: string;
+  tokenAddress: string;
+  owner: string;
+  supply: number;
+  stock: number;
+  mintDate: string;
+  metadata: Metadata;
+  createDate: string;
+  updateDate: string;
+  listings: TNFTListing[];
+};
+
+export type TNFTListing = {
+  id: number;
+  marketplace: TMarketplace;
+  url: string;
+  nftId: number;
+  createDate: string;
+  updateDate: string;
+};

@@ -5,6 +5,7 @@ import {
   Money,
   PersonOutline,
   PhotoAlbumOutlined,
+  Settings,
 } from "@mui/icons-material";
 import { Card, List, ListItemButton, ListItemText } from "@mui/material";
 import { ReactNode } from "react";
@@ -27,7 +28,7 @@ function AdminSidebar({}: Props) {
       | "mynfts"
       | "notifications"
       | "transactions"
-      | "my-collections"
+      | "settings"
   ) => {
     return "/dapp/" + route === pathName;
   };
@@ -51,6 +52,12 @@ function AdminSidebar({}: Props) {
           icon={<PhotoAlbumOutlined />}
           isActive={isActive("transactions")}
           link="/transactions"
+        />
+        <ListItem
+          title="تنظیمات"
+          icon={<Settings />}
+          isActive={isActive("settings")}
+          link="/settings"
         />
         <ListItemButton
           onClick={handleLogout}

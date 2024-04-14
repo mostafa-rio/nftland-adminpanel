@@ -62,7 +62,7 @@ export default function NFTsPage() {
             disableElevation
             onClick={(e) => {
               e.stopPropagation();
-              openMintInfoModal(row);
+              setMintInfoModalNft(row);
             }}
           >
             ذخیره اطلاعات مینت
@@ -77,25 +77,29 @@ export default function NFTsPage() {
   const { data } = useGetNFTsQuery();
   const [mintInfoModalNft, setMintInfoModalNft] =
     useState<TAdminNFTsNFTItem | null>(null);
-  const [open, setOpen] = useState(false);
-  const handleClose = () => setOpen(false);
+  const [isNFTModalOpen, setIsNFTModalOpen] = useState(false);
   const isMintInfoModalOpen = Boolean(mintInfoModalNft);
   const handleOpen = (row: TAdminNFTsNFTItem) => {
-    setOpen(true);
+    setIsNFTModalOpen(true);
     setSelectedRow(row);
   };
-  const openMintInfoModal = (row: TAdminNFTsNFTItem) => {
-    setMintInfoModalNft(row);
-  };
+
   return (
     <AdminLayout>
-      <NFTModal onClose={handleClose} open={open} nft={selectedRow} />
-      <MintInfoModal
-        open={isMintInfoModalOpen}
-        onClose={() => {
-          setMintInfoModalNft(null);
-        }}
+      <NFTModal
+        onClose={() => setIsNFTModalOpen(false)}
+        open={isNFTModalOpen}
+        nft={selectedRow}
       />
+      {mintInfoModalNft && (
+        <MintInfoModal
+          open={isMintInfoModalOpen}
+          nft={mintInfoModalNft}
+          onClose={() => {
+            setMintInfoModalNft(null);
+          }}
+        />
+      )}
       <div className="lg:h-[80vh]">
         {data && (
           <DataGrid

@@ -5,6 +5,7 @@ import "./App.css";
 import NFTsPage from "./features/NFTs/nfts.page";
 import AdminsPage from "./features/admins/admins.page";
 import { getIsLoggedIn } from "./features/auth/authSlice";
+import SettingsPage from "./features/settings/settings.page";
 import { useAppSelector } from "./hooks";
 
 function App() {
@@ -24,6 +25,7 @@ function App() {
             }
           />
           <Route path="/admins" element={<AdminsPage />} />
+          <Route path="/settings" element={<SettingsPage />} />
           <Route path="/nfts" element={<NFTsPage />} />
         </Routes>
       </BrowserRouter>

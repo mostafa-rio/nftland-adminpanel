@@ -1,4 +1,4 @@
-import { TNFTStatus } from "@/types/Entities";
+import { TCollectionStatus, TNFTStatus } from "@/types/Entities";
 
 export const globalTableJalaliFormat = "jYYYY/jM/jD HH:MM";
 export const NFTStatusTranslations = {
@@ -7,4 +7,10 @@ export const NFTStatusTranslations = {
   [TNFTStatus.Payed]: "در انتظار مینت",
   [TNFTStatus.Sold]: "فروخته شده",
   [TNFTStatus.Submitted]: "پرداخت نشده",
+};
+
+export const CollectionStatusTranslations = {
+  [TCollectionStatus.Minted]: "مینت شده",
+  [TCollectionStatus.Rejected]: "رد شده",
+  [TCollectionStatus.Submitted]: "ذخیره شده در سیستم",
 };

@@ -18,8 +18,12 @@ function NFTModal({ nft, open, onClose }: Props) {
       <Box className="m-auto p-5 lg:min-w-[55rem] w-full">
         {nft && (
           <>
-            <div className="w-42">
-              <img src={getFileUrl(nft!.fileId)} alt={nft.name} />
+            <div className="w-40">
+              <img
+                src={getFileUrl(nft!.fileId)}
+                className="w-full rounded h-auto"
+                alt={nft.name}
+              />
             </div>
             <List>
               <ListItem>
@@ -73,7 +77,7 @@ function NFTModal({ nft, open, onClose }: Props) {
               <ListItem>
                 <div className="flex gap-2">
                   <div className="my-auto mr-8">مارکت:</div>
-                  <div className="my-auto">{nft.marketplace}</div>
+                  <div className="my-auto">{"market"}</div>
                 </div>
               </ListItem>
             </List>
