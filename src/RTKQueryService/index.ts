@@ -33,9 +33,11 @@ export const RTKQueryService = createApi({
       }),
       invalidatesTags: ["admin-list"] as any,
     }),
+
     getCollectionById: builder.query<TGetCollectionResponse, number>({
       query: (id) => `/admin/collection/${id}`,
     }),
+
     getNFTs: builder.query<{ items: TAdminNFTsNFTItem[]; count: number }, void>(
       {
         query: () => `/admin/nft`,
