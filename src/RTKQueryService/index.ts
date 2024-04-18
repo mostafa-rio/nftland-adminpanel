@@ -2,6 +2,7 @@ import {
   TCreateAdminPayload,
   TEditCollectionInfoPayload,
   TEditCollectionMintInfoPayload,
+  TEditNFTInfoPayload,
   TEditNftMintInfoPayload,
   TGetCollectionResponse,
   TGetNFTByIdResponse,
@@ -17,6 +18,7 @@ export const RTKQueryService = createApi({
   refetchOnReconnect: true,
   keepUnusedDataFor: 0,
   reducerPath: "api",
+  tagTypes: ["nfts", "admin-list", "nft-by-id", "settings"],
   baseQuery: fetchBaseQuery({
     baseUrl: import.meta.env.VITE_BASE_API_URL,
     headers: {
@@ -45,14 +47,24 @@ export const RTKQueryService = createApi({
       {
         query: () => `/admin/nft`,
         forceRefetch: () => true,
+        providesTags: ["nfts"],
       }
     ),
     getNFTById: builder.query<TGetNFTByIdResponse, number>({
       query: (id) => `/admin/nft/${id}`,
+      providesTags: ["nft-by-id"],
     }),
 
-    editNFTInfo: builder.mutation<any, void>({
-      query: () => "/admin/nft",
+    editNFTInfo: builder.mutation<
+      any,
+      { id: number; payload: TEditNFTInfoPayload }
+    >({
+      query: ({ id, payload }) => ({
+        url: `/admin/nft/${id}`,
+        body: payload,
+        method: "PATCH",
+      }),
+      invalidatesTags: ["nfts", "nft-by-id"],
     }),
 
     // nft mint
@@ -89,9 +101,11 @@ export const RTKQueryService = createApi({
         method: "PATCH",
       }),
     }),
+
     //settings
     getSettings: builder.query<TSettingsResponse, void>({
       query: () => `/admin/settings`,
+      providesTags: ["settings"],
     }),
     updateMintFeeSettings: builder.mutation<any, TUpdateMintFeeSettingsPayload>(
       {
@@ -100,6 +114,7 @@ export const RTKQueryService = createApi({
           body: payload,
           method: "PATCH",
         }),
+        invalidatesTags: ["settings"],
       }
     ),
   }),

@@ -87,11 +87,13 @@ export default function NFTsPage() {
 
   return (
     <AdminLayout>
-      <NFTModal
-        onClose={() => setIsNFTModalOpen(false)}
-        open={isNFTModalOpen}
-        nft={selectedRow}
-      />
+      {selectedRow && (
+        <NFTModal
+          onClose={() => setIsNFTModalOpen(false)}
+          open={isNFTModalOpen}
+          id={selectedRow.id}
+        />
+      )}
       {mintModalNft && (
         <MintModal
           open={isMintModalOpen}

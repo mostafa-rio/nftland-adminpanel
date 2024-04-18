@@ -1,5 +1,7 @@
+import { useGetNFTByIdQuery } from "@/RTKQueryService";
 import { copyToClipboard, getFileUrl } from "@/lib/helpers";
-import { TAdminNFTsNFTItem } from "@/types/Entities";
+import ErrorBox from "@components/ErrorBox";
+import Loading from "@components/Loading";
 import { ContentCopy } from "@mui/icons-material";
 import { Dialog, IconButton, List, ListItem } from "@mui/material";
 import { Box } from "@mui/system";
@@ -9,13 +11,20 @@ import NFTModalNFTForm from "./NFTModalNFTForm";
 type Props = {
   open: boolean;
   onClose: () => void;
-  nft: TAdminNFTsNFTItem | null;
+  id: number;
 };
 
-function NFTModal({ nft, open, onClose }: Props) {
+function NFTModal({ id, open, onClose }: Props) {
+  const { data: nft, isLoading, isError } = useGetNFTByIdQuery(id);
+
   return (
     <Dialog maxWidth="lg" open={open} onClose={onClose}>
-      <Box className="m-auto p-5 lg:min-w-[55rem] w-full">
+      <Box className="min-w-48 min-h-48 m-auto p-5 lg:min-w-[55rem] w-full">
+        {isLoading ? (
+          <Loading />
+        ) : isError ? (
+          <ErrorBox message="خطا در دریافت اطلاعات" />
+        ) : null}
         {nft && (
           <>
             <div className="w-40">

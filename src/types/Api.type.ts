@@ -6,6 +6,7 @@ import {
   TMarketplace,
   TNFTListing,
   TNFTListingItem,
+  TNFTStatus,
 } from "./Entities";
 
 export type TFetchNFTsResponse = {
@@ -57,7 +58,7 @@ export type TEditNftMintInfoPayload = {
 
 export type TGetNFTByIdResponse = {
   id: number;
-  status: string;
+  status: TNFTStatus;
   type: string;
   name: string;
   description: string;
@@ -100,4 +101,12 @@ export type TMintFee = {
   marketplace: TMarketplace;
   blockchain: TBlockchain;
   price: number;
+};
+
+export type TEditNFTInfoPayload = {
+  name: string;
+  price: number;
+  description: string;
+  collectionId: number;
+  status: TNFTStatus;
 };

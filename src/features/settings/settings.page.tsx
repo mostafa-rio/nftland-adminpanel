@@ -52,8 +52,12 @@ function SettingsPage() {
 
   const submitSettings = async (data: FormValues) => {
     try {
-      await mutate(data);
-      toast.success("اطلاعات با موفقیت ذخیره شد");
+      const res: any = await mutate(data);
+      if (res.error) {
+        throw Error(res.error);
+      } else {
+        toast.success("اطلاعات با موفقیت ذخیره شد");
+      }
     } catch (err) {
       console.log(err);
       toast.error("خطا در ذخیره اطلاعات. لطفا دوباره تلاش کنید");
