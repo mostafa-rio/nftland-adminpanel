@@ -9,8 +9,8 @@ export async function callLoginApi(username: string, password: string) {
         admin: TAuthUser;
       };
     } = await axios.post("https://nftland.liara.run" + "/admin/auth/login", {
-      username: "09108349466",
-      password: "123456..",
+      username: username,
+      password: password,
     });
     localStorage.setItem("user", JSON.stringify(result.data.admin));
     localStorage.setItem("token", result.data.access_token);
