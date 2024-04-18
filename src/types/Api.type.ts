@@ -3,6 +3,7 @@ import {
   TBlockchain,
   TCollectionStatus,
   TCollectionType,
+  TMarketplace,
   TNFTListing,
   TNFTListingItem,
 } from "./Entities";
@@ -92,11 +93,11 @@ export type TSettingsResponse = {
   createDate: string;
   updateDate: string;
 };
-export type TUpdateSettingsPayload = {
+export type TUpdateMintFeeSettingsPayload = {
   mintFees: TMintFee[];
 };
 export type TMintFee = {
-  marketplace: string;
-  blockchain: string;
+  marketplace: TMarketplace;
+  blockchain: TBlockchain;
   price: number;
 };

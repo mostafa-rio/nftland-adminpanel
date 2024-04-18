@@ -126,7 +126,7 @@ export type TNFTListingItem = {
 };
 
 export enum TBlockchain {
-  Polygon = "Polygon",
+  Polygon = "POLYGON",
   Ethereum = "ETH",
 }
 

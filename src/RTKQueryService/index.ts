@@ -5,7 +5,8 @@ import {
   TEditNftMintInfoPayload,
   TGetCollectionResponse,
   TGetNFTByIdResponse,
-  TUpdateSettingsPayload,
+  TSettingsResponse,
+  TUpdateMintFeeSettingsPayload,
 } from "@/types/Api.type";
 import { TAdminNFTsNFTItem, TAdminUser } from "@/types/Entities";
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
@@ -89,16 +90,18 @@ export const RTKQueryService = createApi({
       }),
     }),
     //settings
-    getSettings: builder.query<any, void>({
+    getSettings: builder.query<TSettingsResponse, void>({
       query: () => `/admin/settings`,
     }),
-    updateSettings: builder.mutation<any, TUpdateSettingsPayload>({
-      query: (payload) => ({
-        url: "/admin/settings",
-        body: payload,
-        method: "PATCH",
-      }),
-    }),
+    updateMintFeeSettings: builder.mutation<any, TUpdateMintFeeSettingsPayload>(
+      {
+        query: (payload) => ({
+          url: "/admin/settings/mint-fee",
+          body: payload,
+          method: "PATCH",
+        }),
+      }
+    ),
   }),
 });
 
@@ -113,5 +116,5 @@ export const {
   useGetNFTByIdQuery,
   useEditCollectionInfoMutation,
   useGetSettingsQuery,
-  useUpdateSettingsMutation,
+  useUpdateMintFeeSettingsMutation,
 } = RTKQueryService;

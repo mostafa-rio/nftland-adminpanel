@@ -1,4 +1,5 @@
 import { LoginForm } from "@/features/auth/components/login-form";
+import NotFoundPage from "@components/NotFoundPage";
 import AdminLayout from "@components/layouts/AdminLayout";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import "./App.css";
@@ -27,6 +28,7 @@ function App() {
           <Route path="/admins" element={<AdminsPage />} />
           <Route path="/settings" element={<SettingsPage />} />
           <Route path="/nfts" element={<NFTsPage />} />
+          <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </BrowserRouter>
     </div>

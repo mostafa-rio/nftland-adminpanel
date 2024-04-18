@@ -34,7 +34,7 @@ function AdminSidebar({}: Props) {
   };
   return (
     <Card>
-      <List className="p-0">
+      <List className="p-0 max-lg:flex ">
         <ListItem
           title="nftها"
           icon={<PersonOutline />}
