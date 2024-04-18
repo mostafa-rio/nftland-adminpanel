@@ -243,7 +243,7 @@ function NFTModalCollectionForm({ id }: Props) {
             {BlockchainNameTranslation.ETH}
           </MenuItem>
           <MenuItem value={TBlockchain.Polygon}>
-            {BlockchainNameTranslation.Polygon}
+            {BlockchainNameTranslation.POLYGON}
           </MenuItem>
         </Select>
       </FormControl>
