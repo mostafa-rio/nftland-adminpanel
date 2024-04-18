@@ -224,8 +224,8 @@ export enum TCollectionStatus {
 
 export type TAdminNFTsNFTItem = {
   id: number;
-  status: string;
-  type: string;
+  status: TNFTStatus;
+  type: NFTType;
   name: string;
   description: string;
   price: string;
@@ -252,3 +252,8 @@ export type TNFTListing = {
   createDate: string;
   updateDate: string;
 };
+export enum NFTType {
+  IMAGE = "IMAGE",
+  AUDIO = "AUDIO",
+  VIDEO = "VIDEO",
+}

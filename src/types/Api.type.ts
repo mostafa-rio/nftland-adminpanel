@@ -1,6 +1,8 @@
 import {
   TAdminNFTsNFTItem,
   TBlockchain,
+  TCollectionStatus,
+  TCollectionType,
   TNFTListing,
   TNFTListingItem,
 } from "./Entities";
@@ -22,13 +24,13 @@ export type TCollection = {
   id: number;
   name: string;
   symbol: string;
-  type: string;
+  type: TCollectionType;
   blockchain: TBlockchain;
   description: string;
   imageId: string;
   coverId: string;
   userId: number;
-  status: string;
+  status: TCollectionStatus;
   tokenAddress?: any;
   owner?: any;
   mintDate?: any;
@@ -73,4 +75,28 @@ export type TGetNFTByIdResponse = {
   updateDate: string;
   listings: TNFTListing[];
   collection: TCollection;
+};
+
+export type TEditCollectionInfoPayload = {
+  name: string;
+  description: string;
+  symbol: string;
+  type: TCollectionType;
+  blockchain: TBlockchain;
+  status: TCollectionStatus;
+};
+export type TSettingsResponse = {
+  id: number;
+  active: boolean;
+  mintFees: TMintFee[];
+  createDate: string;
+  updateDate: string;
+};
+export type TUpdateSettingsPayload = {
+  mintFees: TMintFee[];
+};
+export type TMintFee = {
+  marketplace: string;
+  blockchain: string;
+  price: number;
 };

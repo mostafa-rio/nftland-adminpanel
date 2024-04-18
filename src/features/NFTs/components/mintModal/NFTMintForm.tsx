@@ -53,7 +53,7 @@ function NFTMintForm({ nftId }: Props) {
     if (nftData) {
       setValue(
         "listings",
-        nftData.listings.map((item) => ({
+        nftData.listings.map((item: any) => ({
           marketplace: item.marketplace,
           url: item.url,
         }))

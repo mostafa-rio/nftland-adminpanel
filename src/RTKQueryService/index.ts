@@ -1,9 +1,11 @@
 import {
   TCreateAdminPayload,
+  TEditCollectionInfoPayload,
   TEditCollectionMintInfoPayload,
   TEditNftMintInfoPayload,
   TGetCollectionResponse,
   TGetNFTByIdResponse,
+  TUpdateSettingsPayload,
 } from "@/types/Api.type";
 import { TAdminNFTsNFTItem, TAdminUser } from "@/types/Entities";
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
@@ -48,6 +50,10 @@ export const RTKQueryService = createApi({
       query: (id) => `/admin/nft/${id}`,
     }),
 
+    editNFTInfo: builder.mutation<any, void>({
+      query: () => "/admin/nft",
+    }),
+
     // nft mint
     editNftMintInfo: builder.mutation<
       any,
@@ -71,7 +77,28 @@ export const RTKQueryService = createApi({
         method: "PATCH",
       }),
     }),
+
+    editCollectionInfo: builder.mutation<
+      any,
+      { id: number; payload: TEditCollectionInfoPayload }
+    >({
+      query: ({ id, payload }) => ({
+        url: `/admin/collection/${id}`,
+        body: payload,
+        method: "PATCH",
+      }),
+    }),
     //settings
+    getSettings: builder.query<any, void>({
+      query: () => `/admin/settings`,
+    }),
+    updateSettings: builder.mutation<any, TUpdateSettingsPayload>({
+      query: (payload) => ({
+        url: "/admin/settings",
+        body: payload,
+        method: "PATCH",
+      }),
+    }),
   }),
 });
 
@@ -81,6 +108,10 @@ export const {
   useGetCollectionByIdQuery,
   useCreateAdminMutation,
   useEditCollectionMintInfoMutation,
+  useEditNFTInfoMutation,
   useEditNftMintInfoMutation,
   useGetNFTByIdQuery,
+  useEditCollectionInfoMutation,
+  useGetSettingsQuery,
+  useUpdateSettingsMutation,
 } = RTKQueryService;

@@ -7,8 +7,8 @@ import moment from "moment-jalaali";
 import { useState } from "react";
 import AdminLayout from "../../components/layouts/AdminLayout";
 import { TAdminNFTsNFTItem, TNFTStatus } from "../../types/Entities";
-import MintInfoModal from "./components/MintInfoModal";
-import NFTModal from "./components/NFTModal";
+import MintModal from "./components/mintModal/MintModal";
+import NFTModal from "./components/nftModal/NFTModal";
 
 export default function NFTsPage() {
   const columns: readonly GridColDef<TAdminNFTsNFTItem>[] = [
@@ -62,7 +62,7 @@ export default function NFTsPage() {
             disableElevation
             onClick={(e) => {
               e.stopPropagation();
-              setMintInfoModalNft(row);
+              setMintModalNft(row);
             }}
           >
             ذخیره اطلاعات مینت
@@ -75,10 +75,11 @@ export default function NFTsPage() {
     null
   );
   const { data } = useGetNFTsQuery();
-  const [mintInfoModalNft, setMintInfoModalNft] =
-    useState<TAdminNFTsNFTItem | null>(null);
+  const [mintModalNft, setMintModalNft] = useState<TAdminNFTsNFTItem | null>(
+    null
+  );
   const [isNFTModalOpen, setIsNFTModalOpen] = useState(false);
-  const isMintInfoModalOpen = Boolean(mintInfoModalNft);
+  const isMintModalOpen = Boolean(mintModalNft);
   const handleOpen = (row: TAdminNFTsNFTItem) => {
     setIsNFTModalOpen(true);
     setSelectedRow(row);
@@ -91,12 +92,12 @@ export default function NFTsPage() {
         open={isNFTModalOpen}
         nft={selectedRow}
       />
-      {mintInfoModalNft && (
-        <MintInfoModal
-          open={isMintInfoModalOpen}
-          nft={mintInfoModalNft}
+      {mintModalNft && (
+        <MintModal
+          open={isMintModalOpen}
+          nft={mintModalNft}
           onClose={() => {
-            setMintInfoModalNft(null);
+            setMintModalNft(null);
           }}
         />
       )}

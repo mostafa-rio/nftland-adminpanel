@@ -10,7 +10,7 @@ type Props = {
   onClose: () => void;
 };
 
-function MintInfoModal({ open, nft, onClose }: Props) {
+function MintModal({ open, nft, onClose }: Props) {
   return (
     <Dialog open={open} onClose={onClose}>
       <Box className="m-auto p-5 lg:w-[35rem]">
@@ -26,4 +26,4 @@ function MintInfoModal({ open, nft, onClose }: Props) {
   );
 }
 
-export default MintInfoModal;
+export default MintModal;
