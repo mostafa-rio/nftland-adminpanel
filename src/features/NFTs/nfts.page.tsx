@@ -15,6 +15,12 @@ export default function NFTsPage() {
     { field: "id", headerName: "ID", width: 40 },
     { field: "name", headerName: "نام", width: 130 },
     {
+      field: "user",
+      headerName: "کاربر",
+      width: 130,
+      valueGetter: (value, row) => row.user.firstName + " " + row.user.lastName,
+    },
+    {
       field: "markets",
       headerName: "مارکتها",
       width: 130,

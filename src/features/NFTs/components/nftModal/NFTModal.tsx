@@ -69,6 +69,22 @@ function NFTModal({ id, open, onClose }: Props) {
 
               <ListItem>
                 <div className="flex gap-2">
+                  <div className="my-auto">کاربر:</div>
+                  <div className="my-auto">
+                    {nft.user.firstName + " " + nft.user.lastName}
+                  </div>
+                </div>
+              </ListItem>
+
+              <ListItem>
+                <div className="flex gap-2">
+                  <div className="my-auto">شماره همراه کاربر:</div>
+                  <div className="my-auto">{nft.user.mobile}</div>
+                </div>
+              </ListItem>
+
+              <ListItem>
+                <div className="flex gap-2">
                   <div className="my-auto">
                     <IconButton
                       onClick={() =>
@@ -86,7 +102,11 @@ function NFTModal({ id, open, onClose }: Props) {
               <ListItem>
                 <div className="flex gap-2">
                   <div className="my-auto mr-8">مارکت:</div>
-                  <div className="my-auto">{"market"}</div>
+                  <div className="my-auto flex gap-2">
+                    {nft.listings.map((item) => (
+                      <div key={item.id}>{item.marketplace}</div>
+                    ))}
+                  </div>
                 </div>
               </ListItem>
             </List>

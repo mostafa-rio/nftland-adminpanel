@@ -142,6 +142,7 @@ export enum TNFTStatus {
   Minted = "Minted",
   OnSale = "OnSale",
   Sold = "Sold",
+  Rejected = "Rejected",
 }
 
 export type MintedNft = {
@@ -242,6 +243,7 @@ export type TAdminNFTsNFTItem = {
   createDate: string;
   updateDate: string;
   listings: TNFTListing[];
+  user: { id: number; mobile: string; firstName: string; lastName: string };
 };
 
 export type TNFTListing = {

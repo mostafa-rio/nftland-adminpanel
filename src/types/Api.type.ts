@@ -34,6 +34,7 @@ export type TCollection = {
   userId: number;
   status: TCollectionStatus;
   tokenAddress?: any;
+  links: { market: TMarketplace; url: string }[];
   owner?: any;
   mintDate?: any;
   createDate: string;
@@ -44,6 +45,12 @@ export type TEditCollectionMintInfoPayload = {
   tokenAddress: string;
   owner: string;
   mintDate: string;
+  links: TCollectionLink[];
+};
+
+export type TCollectionLink = {
+  market: TMarketplace;
+  url: string;
 };
 export type TEditNftMintInfoPayload = {
   tokenId: string;
@@ -77,6 +84,7 @@ export type TGetNFTByIdResponse = {
   updateDate: string;
   listings: TNFTListing[];
   collection: TCollection;
+  user: TAdminNFTsNFTItem["user"];
 };
 
 export type TEditCollectionInfoPayload = {

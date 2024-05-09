@@ -12,6 +12,7 @@ export const NFTStatusTranslations = {
   [TNFTStatus.Payed]: "در انتظار مینت",
   [TNFTStatus.Sold]: "فروخته شده",
   [TNFTStatus.Submitted]: "پرداخت نشده",
+  [TNFTStatus.Rejected]: "رد شده",
 };
 export const CollectionTypeTranslation = {
   [TCollectionType.ERC1155]: TCollectionType.ERC1155,
