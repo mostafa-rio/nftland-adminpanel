@@ -9,7 +9,7 @@ export async function copyToClipboard(content: string, message?: string) {
   }
 }
 
-export function getFileUrl(fileId: string) {
+export function getFileUrl(fileId: string | number) {
   return import.meta.env.VITE_BASE_API_URL + "/file/download/" + fileId;
 }
 

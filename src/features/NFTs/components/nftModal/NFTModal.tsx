@@ -1,5 +1,7 @@
+import { useGetNFTByIdQuery } from "@/RTKQueryService";
 import { copyToClipboard, getFileUrl } from "@/lib/helpers";
-import { TAdminNFTsNFTItem } from "@/types/Entities";
+import ErrorBox from "@components/ErrorBox";
+import Loading from "@components/Loading";
 import { ContentCopy } from "@mui/icons-material";
 import { Dialog, IconButton, List, ListItem } from "@mui/material";
 import { Box } from "@mui/system";
@@ -9,17 +11,28 @@ import NFTModalNFTForm from "./NFTModalNFTForm";
 type Props = {
   open: boolean;
   onClose: () => void;
-  nft: TAdminNFTsNFTItem | null;
+  id: number;
 };
 
-function NFTModal({ nft, open, onClose }: Props) {
+function NFTModal({ id, open, onClose }: Props) {
+  const { data: nft, isLoading, isError } = useGetNFTByIdQuery(id);
+
   return (
     <Dialog maxWidth="lg" open={open} onClose={onClose}>
-      <Box className="m-auto p-5 lg:min-w-[55rem] w-full">
+      <Box className="min-w-48 min-h-48 m-auto p-5 lg:min-w-[55rem] w-full">
+        {isLoading ? (
+          <Loading />
+        ) : isError ? (
+          <ErrorBox message="خطا در دریافت اطلاعات" />
+        ) : null}
         {nft && (
           <>
-            <div className="w-42">
-              <img src={getFileUrl(nft!.fileId)} alt={nft.name} />
+            <div className="w-40">
+              <img
+                src={getFileUrl(nft!.fileId)}
+                className="w-full rounded h-auto"
+                alt={nft.name}
+              />
             </div>
             <List>
               <ListItem>
@@ -56,6 +69,22 @@ function NFTModal({ nft, open, onClose }: Props) {
 
               <ListItem>
                 <div className="flex gap-2">
+                  <div className="my-auto">کاربر:</div>
+                  <div className="my-auto">
+                    {nft.user.firstName + " " + nft.user.lastName}
+                  </div>
+                </div>
+              </ListItem>
+
+              <ListItem>
+                <div className="flex gap-2">
+                  <div className="my-auto">شماره همراه کاربر:</div>
+                  <div className="my-auto">{nft.user.mobile}</div>
+                </div>
+              </ListItem>
+
+              <ListItem>
+                <div className="flex gap-2">
                   <div className="my-auto">
                     <IconButton
                       onClick={() =>
@@ -73,7 +102,11 @@ function NFTModal({ nft, open, onClose }: Props) {
               <ListItem>
                 <div className="flex gap-2">
                   <div className="my-auto mr-8">مارکت:</div>
-                  <div className="my-auto">{nft.marketplace}</div>
+                  <div className="my-auto flex gap-2">
+                    {nft.listings.map((item) => (
+                      <div key={item.id}>{item.marketplace}</div>
+                    ))}
+                  </div>
                 </div>
               </ListItem>
             </List>

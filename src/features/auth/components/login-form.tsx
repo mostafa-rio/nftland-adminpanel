@@ -1,18 +1,37 @@
-import { Button, TextField } from "@mui/material";
+import { Button, CircularProgress, TextField } from "@mui/material";
 import { ChangeEvent, useState } from "react";
-import { callLoginApi } from "../../api/auth.api";
+import toast from "react-hot-toast";
+import { useDispatch } from "react-redux";
+import { callLoginApi } from "../../../api/auth.api";
+import { setAuthUserAction } from "../authSlice";
 
 export function LoginForm() {
   const [data, setData] = useState({ username: "", password: "" });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const dispatch = useDispatch();
 
   const handleChangeInput = (e: ChangeEvent<HTMLInputElement>) => {
     setData({ ...data, [e.currentTarget.name]: e.currentTarget.value });
   };
 
   const handleLogin = async () => {
-    const result = await callLoginApi(data.username, data.password);
-    // localStorage.setItem("token", result.access_token);
-    console.log(result);
+    setIsSubmitting(true);
+    try {
+      const result = await callLoginApi(data.username, data.password);
+      if (result) {
+        setIsSubmitting(false);
+        dispatch(
+          setAuthUserAction({ token: result.access_token, user: result.admin })
+        );
+        toast.success("با موفقیت وارد سیستم شدید");
+        location.reload();
+      } else {
+        throw Error("Failed to login");
+      }
+    } catch {
+      setIsSubmitting(false);
+      toast.error("نام کاربری یا رمز عبور اشتباه است");
+    }
   };
   return (
     <div className="bg-gray-100 flex h-screen items-center justify-center p-4">
@@ -53,10 +72,11 @@ export function LoginForm() {
                   e.preventDefault();
                   handleLogin();
                 }}
+                disabled={isSubmitting}
                 variant="contained"
                 color="primary"
               >
-                ورود
+                {isSubmitting ? <CircularProgress size={20} /> : "ورود"}
               </Button>
             </div>
           </form>
