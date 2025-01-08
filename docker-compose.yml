@@ -1,0 +1,8 @@
+version: '3'
+services:
+  nftland-admin:
+    container_name: nftland-admin
+    build: .
+    restart: unless-stopped
+    ports:
+      - '7779:3000'
