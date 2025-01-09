@@ -1,5 +1,5 @@
-import { TAuthUser } from "@/types/Entities";
-import axios from "axios";
+import { TAuthUser } from '@/types/Entities';
+import axios from 'axios';
 
 export async function callLoginApi(username: string, password: string) {
   try {
@@ -8,12 +8,12 @@ export async function callLoginApi(username: string, password: string) {
         access_token: string;
         admin: TAuthUser;
       };
-    } = await axios.post("https://nftland.liara.run" + "/admin/auth/login", {
+    } = await axios.post('https://nftland.bid/api' + '/admin/auth/login', {
       username: username,
       password: password,
     });
-    localStorage.setItem("user", JSON.stringify(result.data.admin));
-    localStorage.setItem("token", result.data.access_token);
+    localStorage.setItem('user', JSON.stringify(result.data.admin));
+    localStorage.setItem('token', result.data.access_token);
     return result.data;
   } catch (error) {
     console.log(error);
