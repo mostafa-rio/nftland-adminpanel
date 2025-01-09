@@ -5,4 +5,6 @@ services:
     build: .
     restart: unless-stopped
     ports:
-      - '7779:3000'
+      - '7779:80'
+    expose:
+      - '7779'
