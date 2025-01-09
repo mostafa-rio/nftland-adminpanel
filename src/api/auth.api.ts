@@ -8,7 +8,7 @@ export async function callLoginApi(username: string, password: string) {
         access_token: string;
         admin: TAuthUser;
       };
-    } = await axios.post('http://nftland.bid/api' + '/admin/auth/login', {
+    } = await axios.post('https://nftland.bid/api' + '/admin/auth/login', {
       username: username,
       password: password,
     });
