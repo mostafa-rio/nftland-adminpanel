@@ -1,0 +1,8 @@
+{
+  "app": "panel-nftland",
+  "port": 8080,
+  "build": {
+    "location": "iran"
+  },
+  "disks": []
+}
